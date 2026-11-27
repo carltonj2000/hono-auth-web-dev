@@ -16,8 +16,19 @@ config:
 
 request:
   variables:
-    - name: apiPath
-      value: http://localhost:3000
+    - name: id
+      value:
+        type: number
+        data: "1"
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: ""
+        method: jsonq
+      variable:
+        name: last_id
+        scope: runtime
 bundled: false
 extensions:
   bruno:

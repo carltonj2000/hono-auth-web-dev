@@ -9,9 +9,16 @@ http:
   auth: inherit
 
 runtime:
-  variables:
-    - name: id
-      value: "1"
+  scripts:
+    - type: before-request
+      code: |-
+        const last_id = bru.getVar("last_id");
+        bru.setVar("id", last_id);
+    - type: after-response
+      code: |-
+        const id = res.body.id;
+        bru.setVar("last_id", id);
+
   actions:
     - type: set-variable
       phase: after-response

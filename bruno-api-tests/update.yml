@@ -16,9 +16,11 @@ http:
   auth: inherit
 
 runtime:
-  variables:
-    - name: id
-      value: "1"
+  scripts:
+    - type: before-request
+      code: |-
+        const last_id = bru.getVar("last_id");
+        bru.setVar("id", last_id);
 
 settings:
   encodeUrl: true

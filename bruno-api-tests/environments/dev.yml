@@ -1,0 +1,5 @@
+name: dev
+variables:
+  - name: apiPath
+    value: http://localhost:3000
+    description: ""
