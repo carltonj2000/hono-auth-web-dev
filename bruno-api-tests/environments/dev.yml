@@ -3,3 +3,6 @@ variables:
   - name: apiPath
     value: http://localhost:3000
     description: ""
+  - name: user_id
+    value: tbd
+    description: "user id"

@@ -4,7 +4,8 @@ import z from "zod";
 
 const app = new Hono();
 
-const authors: { id: string; name: string; birthday?: Date | null }[] = [
+type AuthorT = { id: string; name: string; birthday?: Date | null };
+const authors: AuthorT[] = [
   { id: "1", name: "Kyle", birthday: new Date() },
   { id: "2", name: "Salley" },
 ];
@@ -42,7 +43,9 @@ app.put("/:id", sValidator("json", updateAuthorSchema), (c) => {
   const data = c.req.valid("json");
   const authorOld = authors.find((a) => a.id == id);
   if (authorOld === null) return c.json({ error: "Author not found" }, 404);
-  const author = { ...authorOld, ...data };
+  const author = { ...authorOld, ...data } as AuthorT;
+  const index = authors.findIndex((author) => author.id === id);
+  authors[index] = author;
   return c.json(author);
 });
 

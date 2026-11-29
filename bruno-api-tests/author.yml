@@ -5,19 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{apiPath}}/authors/{{id}}"
+  url: "{{apiPath}}/authors/{{user_id}}"
   auth: inherit
 
 runtime:
   scripts:
     - type: before-request
       code: |-
-        const last_id = bru.getVar("last_id");
-        bru.setVar("id", last_id);
-    - type: after-response
-      code: |-
-        const id = res.body.id;
-        bru.setVar("last_id", id);
+        const user_id = bru.getVar("user_id");
 
   actions:
     - type: set-variable

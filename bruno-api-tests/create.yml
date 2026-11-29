@@ -19,7 +19,7 @@ runtime:
     - type: after-response
       code: |-
         const id = res.body.id;
-        bru.setVar("last_id",id);
+        bru.setVar("user_id",id);
 
 settings:
   encodeUrl: true
