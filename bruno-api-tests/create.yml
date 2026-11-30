@@ -20,6 +20,7 @@ runtime:
       code: |-
         const id = res.body.id;
         bru.setVar("user_id",id);
+        console.log({id});
 
 settings:
   encodeUrl: true
