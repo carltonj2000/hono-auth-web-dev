@@ -4,16 +4,21 @@ import z from "zod";
 
 const app = new Hono();
 
-type AuthorT = { id: string; name: string; birthday?: Date | null };
-const authors: AuthorT[] = [
-  { id: "1", name: "Kyle", birthday: new Date() },
-  { id: "2", name: "Salley" },
-];
-
 const createAuthorSchema = z.object({
   name: z.string().min(1),
   birthday: z.coerce.date().optional(),
 });
+
+const authorSchema = createAuthorSchema.extend({
+  id: z.string().min(1),
+});
+
+type AuthorT = z.infer<typeof authorSchema>;
+
+const authors: AuthorT[] = [
+  { id: "1", name: "Kyle", birthday: new Date() },
+  { id: "2", name: "Salley" },
+];
 
 const updateAuthorSchema = z.object({
   name: z.string().min(1).optional(),
