@@ -2,6 +2,10 @@
 
 ```bash
 npm run dev
+
+npx drizzle-kit generate
+npx drizzle-kit migrate
+
 bru run create.yml author.yml update.yml --env dev
 ```
 
@@ -17,4 +21,9 @@ bru run create.yml author.yml update.yml --env dev
 npm create hono@latest
 cd hono-auth-web-dev
 npm i zod @hono/standard-validator
+npm i drizzle-orm@rc
+npm i -D drizzle-kit@rc
+npm i pg
+npm i -D @types/pg
+npm i dotenv
 ```
