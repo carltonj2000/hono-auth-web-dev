@@ -20,10 +20,15 @@ bru run create.yml author.yml update.yml --env dev
 ```bash
 npm create hono@latest
 cd hono-auth-web-dev
+
 npm i zod @hono/standard-validator
 npm i drizzle-orm@rc
 npm i -D drizzle-kit@rc
 npm i pg
 npm i -D @types/pg
 npm i dotenv
+
+npm i -D vite
+npm i -D @hono/vite-dev-server
+npm i -D @hono/vite-build
 ```

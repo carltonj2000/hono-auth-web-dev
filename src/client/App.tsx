@@ -1,12 +1,16 @@
-import { useEffect, useState } from "react";
-import { client } from "./api.ts";
+import { hc } from "hono/client";
+import { useState, useEffect } from "hono/jsx";
+
+import type { AppType } from "../index.ts";
+// import { client } from "./api.ts";
+
+const client = hc<AppType>("/");
 
 export function App() {
   const [greeting, setGreeting] = useState("");
 
   useEffect(() => {
     const fetchGreeting = async () => {
-      // Fully typed query parameters and response!
       const res = await client.api.hello.$get({
         query: { name: "React" },
       });

@@ -2,7 +2,9 @@
   "name": "hono-auth-web-dev",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "vite",
+    "dev:sever": "tsx watch src/index.ts",
+    "dev:client": "tsx watch src/client/App.tsx",
     "build": "tsc",
     "start": "node dist/index.js"
   },
@@ -13,14 +15,16 @@
     "drizzle-orm": "^1.0.0-rc.6",
     "hono": "^4.13.13",
     "pg": "^8.23.1",
-    "react": "^19.3.1",
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@hono/vite-build": "^1.11.1",
+    "@hono/vite-dev-server": "^0.26.1",
     "@types/node": "^26.1.1",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^1.0.0-rc.6",
     "tsx": "^4.23.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
   }
 }
