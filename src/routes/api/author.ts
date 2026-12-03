@@ -1,8 +1,8 @@
 import { sValidator } from "@hono/standard-validator";
 import { Hono } from "hono";
 import z from "zod";
-import { db } from "../db/db.ts";
-import { AuthorTable } from "../db/schemas/authors.ts";
+import { db } from "../../db/db.ts";
+import { AuthorTable } from "../../db/schemas/authors.ts";
 import { eq } from "drizzle-orm";
 
 const app = new Hono();
